@@ -395,7 +395,7 @@ elif page == "Advanced RAG Assistant":
     with st.expander("Optional LLM settings"):
         groq_key = st.text_input("Groq API key (optional)", value=api_key_default, type="password",
                                  help="You can instead add GROQ_API_KEY to Streamlit Secrets. Never commit an API key to GitHub.")
-        groq_model = st.text_input("Groq model", value="llama-3.3-70b-versatile")
+        groq_model = st.text_input("Groq model", value="openai/gpt-oss-120b")
         st.caption("Without a Groq key, retrieval and source passages still work; no LLM-generated synthesis is claimed.")
     if st.button("Retrieve & Generate Answer", use_container_width=True):
         if not question.strip():
