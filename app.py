@@ -65,8 +65,8 @@ st.markdown(
 
 # --------------------------- Settings ---------------------------
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-CHUNK_SIZE = 900
-CHUNK_OVERLAP = 150
+CHUNK_SIZE = 180
+CHUNK_OVERLAP = 40
 TOP_K = 5
 
 SEED_DOCS = [
@@ -386,7 +386,7 @@ elif page == "Advanced RAG Assistant":
     st.write("Ask a question and retrieve semantically relevant passages from your cybersecurity documents.")
     st.markdown("**Pipeline:** PDF/Text knowledge → chunks → sentence embeddings → FAISS → answer + sources")
     question = st.text_area("Your cybersecurity question", placeholder="What are the key steps to respond to a suspected phishing incident?", height=110)
-    top_k = st.slider("Number of source passages to retrieve", min_value=1, max_value=8, value=5)
+    top_k = st.slider("Number of source passages to retrieve", min_value=1, max_value=10, value=8)
     api_key_default = ""
     try:
         api_key_default = st.secrets.get("GROQ_API_KEY", "")
