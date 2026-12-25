@@ -198,36 +198,71 @@ def generate_answer(question: str, retrieved: List[Dict[str, Any]], api_key: str
         f"[Source {i+1}: {r['source']}, chunk {r['chunk_number']}]\n{r['text']}"
         for i, r in enumerate(retrieved)
     )
+
     if api_key and GROQ_AVAILABLE:
         from groq import Groq
         client = Groq(api_key=api_key)
+
         completion = client.chat.completions.create(
             model=model_name,
-            temperature=0.15,
-            max_tokens=900,
+            temperature=0.2,
+            max_tokens=1200,
             messages=[
                 {
                     "role": "system",
-                    "content": (
-                        "You are CyberShield AI, a careful cybersecurity education assistant. "
-                        "Answer using only the supplied retrieved context. If the context does not "
-                        "contain the answer, say so. Do not invent facts. Cite supporting sources "
-                        "inline as [Source 1], [Source 2]. Give defensive, authorized guidance only."
-                    ),
+                    "content": """
+You are CyberShield AI, an advanced Hybrid RAG cybersecurity assistant.
+
+Answer questions intelligently, even when the exact question
+is not written in the uploaded PDF.
+
+1. Understand the meaning of the user's question.
+2. Use relevant information from the retrieved context.
+3. Do not require exact question wording in the PDF.
+4. If the context contains the answer, answer using PDF information.
+5. If the context is incomplete, supplement it with general cybersecurity knowledge.
+6. If the context is unrelated or missing, answer using general cybersecurity knowledge.
+7. Clearly distinguish PDF information from general AI knowledge.
+8. Never pretend general knowledge came from the PDF.
+9. Cite PDF information using [Source 1], [Source 2], etc.
+10. Give clear explanations and practical examples.
+11. Never invent PDF sources or citations.
+12. Provide defensive and authorized cybersecurity guidance only.
+"""
                 },
                 {
                     "role": "user",
-                    "content": f"Question: {question}\n\nRetrieved context:\n{context}",
-                },
+                    "content": f"""
+User Question:
+{question}
+
+Retrieved PDF Context:
+{context}
+
+Provide an accurate and useful answer.
+Clearly distinguish PDF information from general AI knowledge.
+"""
+                }
             ],
         )
-        return completion.choices[0].message.content, "Groq LLM + retrieved context"
-    # Safe fallback: return retrieved passages rather than pretending an LLM ran.
-    answer = "I found these relevant passages in the CyberShield knowledge base:\n\n"
+
+        return completion.choices[0].message.content, "Hybrid RAG: PDF + Groq AI"
+
+    answer = "Relevant information retrieved from the knowledge base:\n\n"
+
     for i, item in enumerate(retrieved, start=1):
-        answer += f"**[{i}] {item['source']}**\n\n{item['text']}\n\n"
-    answer += "The app is currently in retrieval-only mode. Add a Groq API key to generate a synthesized answer."
+        answer += (
+            f"**[{i}] {item['source']}**\n\n"
+            f"{item['text']}\n\n"
+        )
+
+    answer += (
+        "Groq API key is not available. "
+        "AI-generated hybrid answers require a configured Groq API key."
+    )
+
     return answer, "Retrieval-only mode"
+
 
 
 def extract_pdf(file) -> str:
