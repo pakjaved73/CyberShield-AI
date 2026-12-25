@@ -444,7 +444,7 @@ elif page == "Advanced RAG Assistant":
                     else:
                         answer, mode = generate_answer(question, results, groq_key.strip(), groq_model.strip())
                         st.markdown("### AI response")
-                        st.markdown(f'<div class="panel">{answer.replace(chr(10), "<br>")}</div>', unsafe_allow_html=True)
+                        st.container(border=True).markdown(answer)
                         st.caption(f"Answer mode: {mode}")
                         st.markdown("### Retrieved source passages")
                         for i, item in enumerate(results, start=1):
