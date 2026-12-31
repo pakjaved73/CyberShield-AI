@@ -1,4 +1,4 @@
-"""NEBOSH AI Study Assistant - answers ONLY from uploaded NEBOSH PDF books."""
+
 import base64
 import hashlib
 import io
