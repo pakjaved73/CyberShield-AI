@@ -1,0 +1,8 @@
+crewai==1.15.56
+streamlit
+groq
+pypdf
+email-validator
+sentence-transformers
+faiss-cpu
+numpy
