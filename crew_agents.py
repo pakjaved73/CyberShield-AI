@@ -1,8 +1,4 @@
 
-"""CyberShield AI - CrewAI Multi-Agent Security Pipeline
-Workflow: Triage -> Threat Analyst -> Policy -> Report
-"""
-
 import json
 import os
 import re
